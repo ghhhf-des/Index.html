@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavisha 💖</title>
+
+<!-- Cute Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff77a9, #ffd1e8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+}
+ #backBtn {
+  margin-top: 20px;
+  padding: 10px 22px;
+  border-radius: 25px;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  background: white;
+  color: #ff2f92;
+} 
+
+/* Heart name animation */
+#nameContainer {
+  position: absolute;
+  top: 6%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.letter {
+  font-family: 'Pacifico', cursive;
+  font-size: 34px;
+  color: #ff2f92;
+  opacity: 0;
+  animation: letterfade 6s infinite;
+}
+#floatingHeart {
+  position: fixed;
+  font-size: 26px;
+  cursor: pointer;
+  animation: floatAcross 8s linear forwards;
+  z-index: 5;
+}
+
+@keyframes floatAcross {
+  from {
+    left: -40px;
+    top: 70%;
+  }
+  to {
+    left: 110%;
+    top: 30%;
+  }
+}
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 30px 22px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  max-width: 95%;
+  width: 380px;
+  z-index: 3;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #ff2f92;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.message {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.countdown {
+  color: #ff2f92;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.buttons {
+  position: relative;
+  height: 120px;
+}
+
+button {
+  font-size: 17px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+
+.yes {
+  background: #ff2f92;
+  color: white;
+}
+
+.no {
+  background: #eee;
+  color: #555;
+  position: absolute;
+  left: 50%;
+  top: 60px;
+  transform: translateX(-50%);
+}
+.trail-heart {
+  position: fixed;
+  pointer-events: none;
+  font-size: 14px;
+  animation: trailFade 1.2s forwards;
+}
+.sparkle {
+  position: absolute;
+  font-size: 10px;
+  animation: sparkleFade 1.5s forwards;
+  pointer-events: none;
+}
+
+@keyframes sparkleFade {
+  0%   { opacity: 0; transform: scale(0.5); }
+  30%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2); }
+}
+@keyframes trailFade {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+iframe {
+  margin-top: 15px;
+  border-radius: 12px;
+}
+
+/* Floating background hearts */
+.bg-heart {
+  position: absolute;
+  font-size: 18px;
+  animation: floatUp linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* YES overlay */
+#yesOverlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff77a9, #ffd1e8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  text-align: center;
+}
+
+#yesOverlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#yesOverlay h1 {
+  font-family: 'Pacifico', cursive;
+  color: white;
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+#yesOverlay p {
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  font-size: 22px;
+}
+</style>
+  
+</head>
+
+<body>
+
+<!-- Animated name -->
+<div id="nameContainer"></div>
+
+<div class="card">
+  <h1>Hey Kavisha 💗</h1>
+
+  <div class="message">
+    To the most beautiful girl in the world,
+    <br>
+    Ik we’re not together anymore but you’re still the girl I want to be with. You've got a beautiful personality and youre actually amazing, js know that im always here for you and will always be yours (obviously only if you want me to)
+    You genuinely make my day better and make me so happy to know you
+    (when you’re not leaving me on delivered).
+    <br><br>
+    Basically, you deserve the whole world and more.
+    also, the song stops after a bit so replay it if you want. 
+   
+  </div>
+
+  <div class="countdown" id="countdown"></div>
+
+  <p>Will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" id="noBtn">No 🙃</button>
+  </div>
+
+  <!-- Spotify embed (replace XXXXX with correct track ID if needed) -->
+  <iframe
+    src="https://open.spotify.com/embed/track/3JEJwjqLkg2Jbau5922CAb?si=lFGWPeuvThinGG7x1JcXqAv"
+    width="100%"
+    height="80"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+</div>
+
+<!-- YES screen -->
+<div id="yesOverlay">
+  <h1>🥰 She said YES (had no choice) 🥰</h1>
+  <p>Ill do this properly irl beautiful, i love you 💕</p>
+  <button id="backBtn">⬅ Back</button>
+</div>
+
+<script>
+/* YES button (keeps music playing) */
+function sayYes() {
+  document.getElementById("yesOverlay").classList.add("show");
+}
+
+/* Sneaky No button */
+const noBtn = document.getElementById("noBtn");
+function moveNo() {
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 80 + "%";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* Floating hearts */
+function createBgHeart() {
+  const h = document.createElement("div");
+  h.className = "bg-heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = 14 + Math.random() * 18 + "px";
+  h.style.animationDuration = 3 + Math.random() * 3 + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}
+setInterval(createBgHeart, 300);
+
+/* Heart-letter name animation */
+const name = "KAVISHA";
+const container = document.getElementById("nameContainer");
+name.split("").forEach((char, index) => {
+  const span = document.createElement("span");
+  span.className = "letter";
+  span.textContent = char;
+  span.style.animationDelay = `${index * 0.6}s`;
+  container.appendChild(span);
+});
+
+/* Countdown */
+const countdownEl = document.getElementById("countdown");
+function updateCountdown() {
+  const valentines = new Date(new Date().getFullYear(), 1, 14);
+  const now = new Date();
+  const diff = valentines - now;
+
+  if (diff <= 0) {
+    countdownEl.textContent = "💘 It’s Valentine’s Day 💘";
+    return;
+  }
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+
+  countdownEl.textContent =
+    `⏳ ${d} days ${h} hrs ${m} mins until Valentine’s Day`;
+}
+document.getElementById("backBtn").addEventListener("click", () => {
+  document.getElementById("yesOverlay").classList.remove("show");
+});
+updateCountdown();
+setInterval(updateCountdown, 60000);
+  function createTrailHeart(x, y) {
+  const heart = document.createElement("div");
+  heart.className = "trail-heart";
+  heart.textContent = "💗";
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 1200);
+}
+
+document.addEventListener("mousemove", e => {
+  createTrailHeart(e.clientX, e.clientY);
+});
+
+document.addEventListener("touchmove", e => {
+  const touch = e.touches[0];
+  if (touch) createTrailHeart(touch.clientX, touch.clientY);
+});
+  function sparkleLetter(letter) {
+  const rect = letter.getBoundingClientRect();
+  const sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+  sparkle.textContent = "✨";
+  sparkle.style.left = rect.left + rect.width / 2 + "px";
+  sparkle.style.top = rect.top + "px";
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 1500);
+}
+setInterval(() => {
+  const letters = document.querySelectorAll(".letter");
+  if (letters.length === 0) return;
+  const randomLetter = letters[Math.floor(Math.random() * letters.length)];
+  sparkleLetter(randomLetter);
+}, 1800);
+  setTimeout(() => {
+  const heart = document.createElement("div");
+  heart.id = "floatingHeart";
+  heart.textContent = "💖";
+  document.body.appendChild(heart);
+
+  heart.addEventListener("click", () => {
+    heart.textContent = "i love you so much 💗";
+    heart.style.fontSize = "18px";
+    heart.style.animation = "none";
+    setTimeout(() => heart.remove(), 2500);
+  });
+
+  setTimeout(() => heart.remove(), 9000);
+}, 5000);
+</script>
+
+</body>
+</html>
